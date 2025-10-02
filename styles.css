@@ -1,0 +1,157 @@
+:root{
+  --mubas-blue: #25215e;
+  --mubas-light-blue: #0b63a8;
+  --mubas-khaki: #C3B091;
+  --muted: #6b6b6b;
+  --card-bg: rgba(255,255,255,0.95);
+}
+
+/* Basic Reset */
+*{box-sizing:border-box}
+
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-image: url('images/image.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color:#efd89861;
+  color: white;
+  line-height: 1.4;
+}
+
+/* Preloader */
+#preloader{
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:#eeda9f;
+  z-index:99999;
+}
+.preloader-content{ text-align:center; display:flex; flex-direction:column; align-items:center; gap:12px}
+.preloader-content .logo{ width:160px; object-fit:contain}
+#preloader h2{ margin:0; font-size:18px; color:var(--mubas-blue); opacity:1; transition:opacity .4s}
+.loader-bar{ width:120px; height:6px; background:var(--mubas-blue); border-radius:6px; animation:load 2s forwards}
+@keyframes load{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+
+
+html {
+  scroll-padding-top: 140px; /* or more, matching your header height */
+}
+
+.header-container{ position:fixed; top:0; left:0; right:0; z-index:1000; box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.header-top{ background:var(--mubas-blue); color:#fff; display:flex; align-items:center; justify-content:space-between; padding:10px 18px}
+.brand{ display:flex; align-items:center; gap:12px}
+.header-top .logo{ width:52px; height:52px; border-radius:8px; background:linear-gradient(135deg,#ffffff33,#ffffff55); display:flex; align-items:center; justify-content:center; font-weight:700}
+.brand-text .site-title{ font-weight:800; font-size:16px}
+.brand-text .site-tagline{ font-size:12px; opacity:0.95}
+
+/* header-bottom */
+.header-bottom{ background:#eeda9f; padding:10px 18px}
+.header-bottom nav{ 
+  display:flex; 
+  gap:18px; 
+  justify-content:flex-end;
+  flex-wrap:wrap; /* ✅ wrap links on small screens */
+}
+.header-bottom nav a{ text-decoration:none; padding:6px 12px; border-radius:6px; font-weight:600; color:var(--mubas-light-blue); border:1px solid #25215e}
+.header-bottom nav a:hover{ background:var(--mubas-light-blue); color:#fff; transition:all .2s}
+
+/* Buttons */
+.btn{ background:var(--mubas-blue); color:#fff; padding:8px 14px; border-radius:8px; text-decoration:none; border:none; cursor:pointer; font-weight:700}
+.btn.small{ padding:6px 10px; font-size:14px}
+.btn.secondary{ background:transparent; border:1px solid black; color:var(--muted) }
+
+/* Hero */
+.hero{ 
+  min-height: calc(100vh - 120px); /* ✅ dynamic height */
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  padding:80px 18px 40px; /* smaller padding for mobile */
+}
+.hero-inner{ background:#eeda9f; color:#0b63a8; padding:36px; border-radius:14px; text-align:center; max-width:900px; box-shadow:0 6px 30px rgba(0,0,0,0.08)}
+.hero-inner h1{ margin:0 0 10px 0; font-size:34px}
+.hero-inner p{ margin:0 0 16px 0; color:black;}
+
+/* Sections */
+.section{ padding:72px 18px; padding-top:90px}
+.alt-bg{ background:#0b63a8; color: white;}
+
+/* Container */
+.container{ max-width:1100px; margin:0 auto; color:black;}
+
+/* Controls */
+.controls{ display:flex; gap:12px; justify-content:space-between; align-items:center; margin:14px 0 22px 0; flex-wrap:wrap}
+.controls .filters{ display:flex; gap:8px; align-items:center}
+.controls input, .controls select{ padding:8px 10px; border-radius:8px; border:1px solid #ddd}
+
+/* Grid */
+.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+.grid-small{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px}
+
+/* Card style */
+.card{
+  background:#eeda9f;
+  padding:14px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.06);
+  display:flex; flex-direction:column; gap:10px;
+}
+.card img{ width:100%; height:auto; max-height:200px; object-fit:cover; border-radius:8px} /* ✅ flexible height */
+.card h3{ margin:0; font-size:18px}
+.card p{ margin:0; color:black; font-size:14px}
+
+/* project actions */
+.project-actions{ display:flex; justify-content:space-between; align-items:center; gap:8px}
+.like-btn{ display:inline-flex; gap:8px; align-items:center; border:1px solid #ddd; padding:6px 8px; border-radius:8px; cursor:pointer; background:#fff}
+.like-btn.liked{ background:var(--mubas-light-blue); color:#fff; border-color:var(--mubas-light-blue)}
+
+/* Carousel */
+.carousel{ position:relative; overflow:hidden; border-radius:12px; background-color:#eeda9f;}
+.slides{ display:flex; transition:transform 2.5s ease}
+.slide{ min-width:100%; padding:18px; box-sizing:border-box; display:flex; gap:16px; align-items:center}
+.slide img{ width:100%; max-width:300px; height:auto; border-radius:8px } /* ✅ fluid images */
+.carousel-controls{ position:absolute; right:10px; top:50%; transform:translateY(-50%); display:flex; gap:6px}
+.carousel-controls button{ padding:8px 10px; border-radius:6px; border:none; background:white; cursor:pointer}
+
+/* Form */
+.form-card{ background:#eeda9f; color: black; padding:18px; border-radius:12px; max-width:760px; margin:0 auto}
+.form-row{ margin-bottom:12px; display:flex; flex-direction:column}
+.form-row label{ font-weight:700; margin-bottom:6px}
+.form-row input[type="text"], 
+.form-row input[type="email"], 
+.form-row select, 
+.form-row textarea, 
+.form-row input[type="file"]{ 
+  padding:8px 10px; 
+  border-radius:8px; 
+  border:1px solid #ddd;
+  width:100%; /* ✅ full width on small screens */
+}
+.image-preview{ max-width:180px; max-height:120px; border-radius:8px; margin-top:8px; object-fit:cover}
+
+.form-message{ margin-top:8px; color:var(--mubas-light-blue) }
+
+/* Footer */
+.site-footer{ padding:18px 0; text-align:center; background:rgba(0,0,0,0.03)}
+
+/* Back to top */
+#backToTop{ position:fixed; right:18px; bottom:18px; display:none; border:none; background:var(--mubas-blue); color:#fff; width:44px; height:44px; border-radius:8px; cursor:pointer}
+
+/* Responsive tweaks */
+@media(max-width:700px){
+  .hero-inner h1{ font-size:22px }
+  .slide{ flex-direction:column; align-items:flex-start }
+  .carousel-controls{ top:auto; bottom:10px; right:10px; transform:none}
+  .header-top{ flex-direction:column; align-items:flex-start; gap:8px}
+  .header-bottom nav{ justify-content:flex-start; gap:8px }
+  .header-bottom nav a{ padding:8px 10px; }
+}
+
+/* Extra small screens */
+@media(max-width:500px){
+  body{ font-size:14px }
+  h1,h2,h3{ line-height:1.2 }
+}

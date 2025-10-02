@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MUBAS Student Innovation Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Pre-loader -->
+  <div id="preloader">
+    <div class="preloader-content">
+      <img src="https://www.mubas.ac.mw/images/mubas-logo-full.png" alt="MUBAS Logo" class="logo">
+      <h2>WELCOME TO MUBAS STUDENTS' INNOVATION HUB</h2>
+      <div class="loader-bar" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header-container" role="banner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="logo">MI</div>
+        <div class="brand-text">
+          <div class="site-title">MUBAS Student Innovation Hub</div>
+          <div class="site-tagline">Showcasing student projects & collaboration</div>
+        </div>
+      </div>
+    </div>
+<!--
+    <div class="header-bottom">
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#news">News</a>
+        <a href="#mentors">Mentors</a>
+        <a href="#submit">Submit Idea</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  -->
+
+<div class="header-bottom">
+    <nav id="mainNav">
+      <!-- Links will be added dynamically via JS -->
+    </nav>
+  </div>
+
+
+  </header>
+
+  <!-- Back to top -->
+  <button id="backToTop">↑</button>
+
+  <!-- Home -->
+  <section id="home" class="main-section hero">
+    <div class="hero-inner">
+      <h1>Empowering student innovation at MUBAS</h1>
+      <p>Discover projects, connect with mentors, and collaborate with industry partners.</p>
+      <a href="#projects" class="cta-button">Explore Projects</a>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title">Project Showcase</h2>
+
+      <div class="controls">
+        <div class="filters">
+          <label for="categorySelect">Category:</label>
+          <select id="categorySelect">
+            <option value="all">All</option>
+            <option value="tech">Technology</option>
+            <option value="agri">Agriculture</option>
+            <option value="health">Health</option>
+            <option value="edu">Education</option>
+            <option value="env">Environment</option>
+          </select>
+        </div>
+
+        <div class="search">
+          <input id="projectSearch" type="search" placeholder="Search projects...">
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- News & Events -->
+  <section id="news" class="section alt-bg">
+    <div class="container">
+      <h2>News & Events</h2>
+      <div class="carousel" id="newsCarousel">
+        <div class="slides" id="carouselSlides">
+          <!-- slides populated by JS -->
+        </div>
+        <div class="carousel-controls">
+          <button id="prevSlide" >‹</button>
+          <button id="nextSlide" >›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mentorship Corner -->
+  <section id="mentors" class="section">
+    <div class="container">
+      <h2>Mentorship Corner</h2>
+      <p>Profiles of lecturers and mentors ready to support student innovators.</p>
+      <div id="mentorsGrid" class="grid-small"></div>
+    </div>
+  </section>
+
+  <!-- Submit Idea -->
+  <section id="submit" class="section alt-bg">
+    <div class="container">
+      <h2>Submit Your Idea</h2>
+      <form id="ideaForm" class="form-card" novalidate>
+        <div class="form-row">
+          <label for="ideaTitle">Project Title *</label>
+          <input id="ideaTitle" name="title" required minlength="3">
+        </div>
+
+        <div class="form-row">
+          <label for="ideaCategory">Category *</label>
+          <select id="ideaCategory" name="category" required>
+            <option value="">Select category</option>
+            <option value="tech">Technology</option>
+            <option value="agri">Agriculture</option>
+            <option value="health">Health</option>
+            <option value="edu">Education</option>
+            <option value="env">Environment</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="ideaDescription">Short Description *</label>
+          <textarea id="ideaDescription" name="description" required minlength="10" rows="4"></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="ideaImage">Project Image (optional)</label>
+          <input id="ideaImage" type="file" accept="image/*">
+          <img id="imagePreview" alt="" class="image-preview" hidden>
+        </div>
+
+        <div class="form-row">
+          <label for="contactEmail">Contact Email *</label>
+          <input id="contactEmail" type="email" name="email" required>
+        </div>
+
+        <div class="form-row actions">
+          <button type="submit" class="btn">Submit Idea</button>
+          <button type="reset" class="btn secondary">Reset</button>
+        </div>
+
+        <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Contact & Collaboration</h2>
+      <p>If you are an industry partner or investor interested in collaboration, reach out via the form below.</p>
+      <form id="contactForm" class="form-card" novalidate>
+        <div class="form-row">
+          <label for="orgName">Your Name / Organisation *</label>
+          <input id="orgName" required>
+        </div>
+        <div class="form-row">
+          <label for="orgEmail">Email *</label>
+          <input id="orgEmail" type="email" required>
+        </div>
+        <div class="form-row">
+          <label for="orgMessage">Message *</label>
+          <textarea id="orgMessage" rows="4" required></textarea>
+        </div>
+        <div class="form-row actions">
+          <button type="submit" class="btn">Send Message</button>
+        </div>
+        <div id="contactMessage" class="form-message" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Malawi University of Business and Applied Sciences — Student Innovation Hub</p>
+    </div>
+  </footer>
+</body>
+</html>
